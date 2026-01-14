@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Фамилия" />
+            <Entry Placeholder="Введите фамилию" />
+            
+            <Label Text="Имя" />
+            <Entry Placeholder="Введите имя" />
+            
+            <Label Text="Отчество" />
+            <Entry Placeholder="Введите отчество" />
+
+            <HorizontalStackLayout Spacing="2">
+                <Label Text="Возраст:" />
+                <Label x:Name="AgeLabel" Text="0" />
+            </HorizontalStackLayout>
+            <Slider x:Name="AgeSlider"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="0"
+                    ValueChanged="OnAgeChanged" />
+            <Stepper x:Name="AgeStepper"
+                     Minimum="0"
+                     Maximum="100"
+                     Value="0"
+                     ValueChanged="OnAgeChanged" />
+            
+            <Label Text="Номер телефона" />
+            <Entry x:Name="PhoneEntry"
+                   Keyboard="Telephone"
+                   TextChanged="OnPhoneChanged"
+                   TextColor="Red"
+                   Placeholder="Введите номер телефона" />
+            
+            <Label Text="Пол" />
+            <HorizontalStackLayout Spacing="10">
+                <RadioButton GroupName="Gender" Content="Мужской" />
+                <RadioButton GroupName="Gender" Content="Женский" />
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Согласен с условиями отправки" VerticalOptions="Center" />
+                <Switch x:Name="AgreeSwitch" Toggled="OnAgreeToggled" />
+            </HorizontalStackLayout>
+            
+            <Button x:Name="SubmitButton" Text="Отправить" IsEnabled="False" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
